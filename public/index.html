@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-cw-noclip data-cw-nolevels data-ghf-native="auto">
+<head>
+<script src="/_cedwyn/runtime.js?v=18" data-theme="escalation"></script>
+<link rel="alternate" type="application/rss+xml" title="Cedwyn blog (RSS)" href="/blog/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="Cedwyn blog (Atom)" href="/blog/atom.xml">
+<link rel="alternate" type="application/feed+json" title="Cedwyn blog (JSON Feed)" href="/blog/feed.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="FOI and complaint escalation ladders for the Great House Farm / Tŷ Mawr case: which requests have climbed the ladder (internal review, ICO, tribunal, Parliament) and which still sit at request or reply.">
+<meta name="theme-color" content="#0f161b">
+<meta name="color-scheme" content="light dark">
+<title>Escalation Ladders · FOI &amp; complaints · Cedwyn</title>
+<link rel="canonical" href="https://bucklerfamily.estate/escalation/">
+<link rel="alternate" type="text/plain" href="/escalation/llms.txt" title="For AI agents">
+<script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.31"></script>
+<style>
+:root{
+  --bg:#f3f5f6;--card:#fff;--fg:#14212b;--mute:#5b6b76;--grid:#e1e7ea;--line:#d5dde2;--L:42%;
+  --should:#c45c26;--can:#2a6f97;--open:#5a6a7a;--limit:#8b3a3a;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161b;--card:#172027;--fg:#e6edf1;--mute:#93a3ae;--grid:#25313a;--line:#2c3943;--L:66%;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161b;--card:#172027;--fg:#e6edf1;--mute:#93a3ae;--grid:#25313a;--line:#2c3943;--L:66%;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 Inter,system-ui,sans-serif}
+.esc-main{padding:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));max-width:1400px;margin:0 auto}
+.esc-head{margin-bottom:12px}
+.esc-head h1{font-size:1.35rem;margin:0 0 4px;font-weight:650}
+.esc-meta{color:var(--mute);font-size:13px;margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid currentColor}
+.legend .done i{background:currentColor}
+.legend .next i{background:transparent}
+.legend .lim i{border-radius:2px;width:10px;height:10px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch}
+.key{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;align-self:start;max-height:70vh;overflow:auto}
+.tools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+button.active-filter{background:var(--grid)}
+.it{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;padding:6px 6px;border-radius:6px;cursor:pointer;background:transparent;color:var(--fg)}
+.it:hover{background:var(--grid)}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--c);background:var(--c)}
+.it[aria-pressed=false]{opacity:.4}.it[aria-pressed=false] .sw{background:transparent}
+.it .nm{flex:1;min-width:0}
+.it .st{font-size:11px;color:var(--mute);white-space:nowrap}
+svg text{fill:var(--mute);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:12px;max-width:300px;display:none;z-index:50;line-height:1.35;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.detail{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:none}
+.detail.open{display:block}
+.detail h2{font-size:1rem;margin:0 0 6px}
+.detail .ref{font-size:12px;color:var(--mute);margin-bottom:8px}
+.detail .note{font-size:13px;margin:0}
+.detail .next-act{margin-top:8px;font-size:13px}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--line);margin-right:6px}
+.badge.should{border-color:var(--should);color:var(--should)}
+.badge.can{border-color:var(--can);color:var(--can)}
+.badge.open{border-color:var(--open);color:var(--open)}
+.badge.limit{border-color:var(--limit);color:var(--limit)}
+.esc-foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main class="esc-main" id="main">
+  <header class="esc-head">
+    <h1>Escalation Ladders</h1>
+    <p class="esc-meta">FOI / EIR / SAR / complaint progress for the Great House Farm case. Solid nodes = steps taken. Hollow dashed = next rung still open. Square = terminal / limit reached.</p>
+    <div class="legend">
+      <span class="done"><i style="color:var(--fg)"></i> Completed step</span>
+      <span class="next"><i style="color:var(--can)"></i> Next available</span>
+      <span class="lim"><i style="color:var(--limit);border-radius:2px"></i> Limit / closed</span>
+      <span><span class="badge should">should</span> chase now</span>
+      <span><span class="badge can">can</span> escalate when ready</span>
+      <span><span class="badge open">open</span> waiting</span>
+      <span><span class="badge limit">limit</span> end of body route</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="plot" id="plot" aria-label="Escalation ladder chart"></div>
+    <div class="key">
+      <div class="tools">
+        <button type="button" id="all">All</button>
+        <button type="button" id="none">None</button>
+        <button type="button" id="f-should" data-f="should">Should</button>
+        <button type="button" id="f-can" data-f="can">Can</button>
+        <button type="button" id="f-open" data-f="open">Open</button>
+        <button type="button" id="f-limit" data-f="limit">Limit</button>
+      </div>
+      <div id="items"></div>
+    </div>
+  </div>
+
+  <div class="detail" id="detail" aria-live="polite">
+    <h2 id="d-title"></h2>
+    <div class="ref" id="d-ref"></div>
+    <p class="note" id="d-note"></p>
+    <div class="next-act" id="d-next"></div>
+  </div>
+
+  <footer class="esc-foot">
+    Escalation Ladders · Cedwyn webapp · data snapshot from case correspondence · horizontal scroll on the chart if needed ·
+    <a href="/wdtk/">FOI Requests</a> · <a href="/ico/">ICO complaints</a> · <a href="/dartboard/">Disclosure Dartboard</a>
+  </footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+var LV=["Request","Reply","Internal review","Review outcome","Regulator","Parliament / tribunal"];
+function s(d,l,t,k){return {d:d,l:l,t:t,k:k}}
+var DATA=[
+{n:"Llandough Community Council",sec:"Local government",lines:[{t:"FOI of 21 Sep, refused under s.12",r:"Clerk correspondence",
+ steps:[s("21 Sep",0,"FOI / EIR request","us"),s("11 Oct",1,"Refused, s.12 cost","them"),s("13 Oct",2,"Internal review requested","us"),s("20 Oct",0,"New narrower request","us"),s("10 Nov",2,"Chase: 20 working days, no outcome","us")],
+ next:[s("",4,"ICO complaint for failure to complete review","should")],st:"should",
+ note:"The review has run past the 20 working days you set. A year-end withdrawal to the clerk is also in sent mail; confirm whether this line was included."}]},
+{n:"HM Land Registry",sec:"Registry",lines:[
+ {t:"Registration complaint, titles WA231076 / WA240304",r:"ICR/090/26",steps:[s("19 Apr",1,"Stage-one decision","them"),s("25 May",3,"Stage-two decision","them"),s("Oct",4,"Referred to Independent Complaints Reviewer","us"),s("21 Oct",4,"ICR confirms no further investigation, final","limit")],
+ next:[s("",5,"PHSO via MP referral (requested from MP, case KN806; outcome not seen)","can")],st:"limit",note:"The ICR route is closed. On 13 Nov you accepted that decision. The remaining ladder rung is the Parliamentary Ombudsman through an MP."},
+ {t:"FOI/EIR F261029, F261030 and SAR D260928",r:"Land Registry",steps:[s("Sep",0,"FOI, EIR and SAR lodged","us"),s("6 Nov",1,"SAR reply due (ID evidence confirmed destroyed)","them"),s("17 Nov",1,"FOI / EIR replies due","them")],
+ next:[s("",2,"Internal review of any refusal or delay","can"),s("",4,"ICO if review fails","can")],st:"can",note:"Reply content after 17 Nov was not read. First-registration file (HMLR ref N610CGV) is documented as open to inspection."},
+ {t:"Alteration application Z084NQV and MP route",r:"N610CGV",steps:[s("30 Jul",1,"HMLR letter: first-registration file survives","them"),s("Oct",0,"Schedule 4 alteration application and follow-up","us")],
+ next:[s("",3,"Decision on application, then indemnity claim if refused","can")],st:"open",note:"Year-end withdrawal of F260213 / N610CGV follow-ups was sent; a resume request for WA231076 / WA240304 followed."}]},
+{n:"Independent Complaints Reviewer",sec:"Complaints reviewer",lines:[{t:"ICR/090/26",r:"Office of the ICR",steps:[s("9 Oct",4,"ICR letter: not investigating further","them"),s("10 Oct",4,"Further formal points sent","us"),s("21 Oct",4,"Decision confirmed final","limit"),s("13 Nov",4,"You acknowledge; ask about retention (10 years)","us")],
+ next:[],st:"limit",note:"Terminal. Nothing further inside this body."}]},
+{n:"Information Commissioner's Office",sec:"Regulator",lines:[
+ {t:"MoJ / HMCTS s.50 complaint",r:"IR FOI 260813002",steps:[s("9 Oct",3,"MoJ internal review outcome","them"),s("22 Oct",4,"s.50 complaint lodged","us")],next:[s("",5,"First-tier Tribunal appeal after a decision notice","can")],st:"open",note:"Awaiting ICO allocation. Cases IC-546505-W6P0, IC-591931-B6H0 and IC-586450-N8N0 were acknowledged; their subjects were not all read."},
+ {t:"Museum Wales FOI 2026-024: time extension to complain",r:"ICO",steps:[s("n/c",4,"Request for more time to complain","us")],next:[s("",4,"Lodge full complaint once internal review outcome is held","can")],st:"can",note:"Check the review outcome date against the ICO's usual time limit."}]},
+{n:"Ministry of Justice / HMCTS",sec:"Government department",lines:[
+ {t:"Court and probate records FOI",r:"IR FOI 260813002; 261029052",steps:[s("Jul",0,"Request; death certificate asked for (28 Jul)","them"),s("9 Oct",3,"Internal review outcome","them"),s("22 Oct",4,"ICO complaint","us")],next:[s("",5,"Tribunal if ICO upholds the refusal","can")],st:"open",note:"A separate historic court-record FOI (William Buckler, 1988-89) was withdrawn by you at year end."},
+ {t:"Civil Appeals Office: parcel-specific discrepancy in [1987] EWCA Civ 2",r:"CMSB",steps:[s("Dec",0,"Procedural enquiry sent","us"),s("Dec",1,"Automatic response only","them")],next:[s("",1,"Substantive reply, then chase","should")],st:"should",note:"No substantive answer seen yet. Chase after the stated response time."}]},
+{n:"Crown Prosecution Service",sec:"Prosecution",lines:[
+ {t:"FOI 14786",r:"IR.14786.26",steps:[s("n/c",0,"FOI request","us"),s("n/c",1,"Response; search scope disputed","them"),s("1 Dec",2,"Internal review requested","us"),s("2 Dec",3,"Internal review outcome issued","them")],next:[s("",4,"ICO complaint if the outcome is unsatisfactory","can")],st:"can",note:"Outcome text not yet read. Year-end 'resume' request for 14786 also sent."},
+ {t:"Suspected historic fraud submission",r:"CPS Cymru-Wales, victim liaison",steps:[s("3 Sep",0,"Formal fraud submission","us"),s("n/c",1,"Victim liaison replies","them")],next:[s("",2,"Victims' Right to Review or complaint, if declined","can")],st:"open",note:"A Report Fraud entry was stored for future review. No charging decision seen."}]},
+{n:"Welsh Government and Cadw",sec:"Devolved government",lines:[
+ {t:"ATISN 26-0010 retention schedules",r:"ATISN 26-0010 / 26-0075",steps:[s("n/c",0,"FOI request","us"),s("n/c",2,"Internal review acknowledged","them"),s("n/c",3,"Internal review outcome","them"),s("n/c",1,"Further response ATISN 26-0075","them")],next:[s("",4,"ICO complaint","can")],st:"can",note:"ATISN 26-0141 and 26-0143 were withdrawn at year end, then a resume request was sent."},
+ {t:"Cadw historic assessment complaint",r:"TO/HF/05677/26",steps:[s("20 Sep",2,"Supplement to complaint re-served","us"),s("19 Nov",4,"Sent to ombudsman inbox","us"),s("19 Nov",4,"Ombudsman: complaints not accepted by email","limit")],next:[s("",4,"Submit via the ombudsman's online complaint form","should")],st:"should",note:"The 19 Nov email was not a valid submission. You later sent a withdrawal/closure of complaint 628635887."}]},
+{n:"Wales Office (NIO)",sec:"Government department",lines:[{t:"26FOI 103, 135, 158",r:"IR/26/16",steps:[s("29 Aug",0,"26FOI 103 submitted","us"),s("22 Sep",1,"Response","them"),s("n/c",2,"Internal review IR/26/16 requested","us"),s("n/c",3,"IR/26/16 response","them"),s("29 Sep",1,"Preservation notice acknowledged","them")],next:[s("",4,"ICO complaint","can")],st:"can",note:"26FOI 135 and 158 acknowledged; the Office asked you to resume 135."}]},
+{n:"Amgueddfa Cymru, National Museum Wales",sec:"National museum",lines:[{t:"FOI 2026-020, 024, 032, 036",r:"ironwork and Cardiff Castle furniture",steps:[s("n/c",0,"2026-020 and 024 requested","us"),s("22 Sep",1,"2026-032 response","them"),s("n/c",2,"Internal reviews 020 and 024","us"),s("20 Oct",3,"Review deadline noted for 032","them"),s("n/c",4,"ICO time extension sought","us")],next:[s("",4,"Full ICO complaint on the lines still refused","can")],st:"can",note:"Accession clarification on 95.56H / 95.64H is in progress. A year-end withdrawal was answered by the museum, and you asked it to continue the ironwork searches."}]},
+{n:"Vale of Glamorgan Council",sec:"Local government",lines:[{t:"Request 00210772 internal review",r:"00210772, 00211463",steps:[s("n/c",0,"Original request","us"),s("11 Sep",2,"Internal review chased","us"),s("30 Sep",2,"Unanswered points chased","us"),s("15 Oct",2,"Further formal chase","us")],next:[s("",4,"ICO complaint for delay","should")],st:"should",note:"Several chases over weeks. A scrutiny request was withdrawn at year end; internal reviews were then marked to resume."}]},
+{n:"South Wales Police",sec:"Police",lines:[{t:"FOI 719/26, 1188/26, 1040/26, 1264/26",r:"Great House Farm, 1988",steps:[s("20 Aug",0,"Request","us"),s("n/c",1,"719/26: no records held","them"),s("n/c",2,"Internal review 1188/26 requested","us"),s("n/c",3,"Internal review reply","them"),s("n/c",1,"1040/26 and 1264/26 replies","them")],next:[s("",4,"ICO complaint on 'no records held' answers","can")],st:"can",note:"Year-end withdrawal of outstanding follow-ups sent. NPCC FOI 3203 and 3204 sit in the same escalation position."}]},
+{n:"National Archives",sec:"Archive",lines:[{t:"CAS-347296 and CAS-356384",r:"CRM:006701063, 006701015",steps:[s("n/c",0,"Records requests","us"),s("n/c",2,"Internal review requested","us"),s("n/c",3,"Internal review request logged","them"),s("n/c",2,"Complaints team copied","us")],next:[s("",4,"ICO complaint","can")],st:"can",note:"Withdrawn at year end, with a later resume request on CAS-347296."}]},
+{n:"Stephen Doughty MP and Parliament",sec:"Parliament",lines:[{t:"Constituency casework and archive enquiries",r:"Cardiff South and Penarth",steps:[s("n/c",5,"Complaint taken up; HMLR raised","them"),s("Jul",5,"HMLR reply N610CGV passed on","them"),s("5 Dec",5,"Parliamentary Archives enquiry, YHL item 2536/19","us")],next:[s("",5,"Ask MP for PHSO referral; consider Senedd route","should")],st:"should",note:"Most MP mail shown is automatic acknowledgements. A 2nd MP was asked for PHSO referral on KN806."}]},
+{n:"Other bodies, single-rung queries",sec:"Mixed",lines:[
+ {t:"HMRC",r:"IR2026/126226, FOI2026/118465",steps:[s("n/c",0,"FOI","us"),s("n/c",2,"Internal review","them"),s("n/c",2,"Request to resume","us")],next:[s("",4,"ICO","can")],st:"can",note:""},
+ {t:"HSE",r:"EIR 2026/224580",steps:[s("n/c",0,"EIR request","us"),s("n/c",1,"Reply","them"),s("n/c",2,"Request to resume internal review","us")],next:[s("",4,"ICO","can")],st:"can",note:""},
+ {t:"Ordnance Survey",r:"FOI-26-46, 26-54",steps:[s("n/c",0,"Request","us"),s("n/c",1,"Response","them"),s("n/c",2,"Internal review","us")],next:[s("",4,"ICO","can")],st:"can",note:"OS asked you to resume 26-54 and the review of 26-46."},
+ {t:"DCMS",r:"FOI2026/11260, IR2026/06711",steps:[s("n/c",0,"Request","us"),s("n/c",2,"Review","them"),s("n/c",3,"Handling review requested","us"),s("n/c",3,"DCMS note of withdrawal of complaint","them")],next:[s("",4,"ICO","can")],st:"can",note:"New request IR2026/14790 also open."},
+ {t:"Ministry of Defence",r:"DPR2026/46503; FOI2026/30392",steps:[s("n/c",0,"Request","us"),s("n/c",2,"Internal review of handling","us"),s("20 Nov",1,"25726 withdrawn by you","us")],next:[s("",4,"ICO","can")],st:"can",note:"23272 also withdrawn. 30392 (dispossession) received."},
+ {t:"Cabinet Office",r:"FOI2026/24378",steps:[s("n/c",0,"Which body coordinates replies","us"),s("n/c",1,"Withdrawal notice","them")],next:[],st:"open",note:"No coordinating body identified."},
+ {t:"Government Legal Department (bona vacantia)",r:"FOIR26#25631/1",steps:[s("29 Oct",0,"Western Ground Rents request","us"),s("n/c",1,"Clarification requested","them"),s("n/c",1,"BVFOI/90/26 withdrawn by you","us")],next:[s("",2,"Internal review once refused","can")],st:"open",note:"GLD asked you to resume the original request."},
+ {t:"Companies House",r:"Western Ground Rents 00342092; Mountjoy 00179977",steps:[s("n/c",0,"FOI and SAR","us"),s("n/c",1,"Replies","them")],next:[s("",2,"Internal review; MP asked to investigate destroyed Mountjoy file","should")],st:"should",note:"The MP was written to about destruction of the Mountjoy company file (2024-25)."},
+ {t:"Cardiff Council, Glamorgan Archives, National Library of Wales, Natural Resources Wales, Network Rail",r:"various",steps:[s("n/c",0,"Requests","us"),s("n/c",1,"Replies / preservation notices","them"),s("n/c",1,"Year-end withdrawals and resume requests","us")],next:[s("",2,"Internal review where refused","can")],st:"open",note:"Mostly at first response."}]}
+];
+
+var on={}, tip=document.getElementById("tip"), statusFilter=null;
+DATA.forEach(function(d,i){d.c="hsl("+Math.round(i*360/DATA.length)+",70%,var(--L))";on[i]=true});
+
+function bodyStatus(d){
+  var ranks={limit:0,open:1,can:2,should:3}, best="open", r=-1;
+  d.lines.forEach(function(L){var s=L.st||"open"; if((ranks[s]||0)>r){r=ranks[s]||0;best=s}});
+  return best;
+}
+
+function draw(){
+  var mx=0;
+  DATA.forEach(function(d){d.lines.forEach(function(L){mx=Math.max(mx,L.steps.length+(L.next||[]).length)})});
+  var ox=130,cw=96,top=18,rh=58,W=ox+cw*mx+24,H=top+rh*5+40;
+  var X=function(i){return ox+i*cw+cw/2-24}, Y=function(l){return top+(5-l)*rh};
+  var o='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Escalation ladder plot">';
+  for(var l=0;l<6;l++){
+    o+='<line x1="'+ox+'" x2="'+(W-10)+'" y1="'+Y(l)+'" y2="'+Y(l)+'" stroke="var(--grid)"/>';
+    o+='<text x="'+(ox-10)+'" y="'+(Y(l)+4)+'" text-anchor="end">'+LV[l]+'</text>';
+  }
+  for(var i=0;i<mx;i++) o+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+(i+1)+'</text>';
+
+  DATA.forEach(function(d,di){
+    if(!on[di]) return;
+    if(statusFilter && bodyStatus(d)!==statusFilter) return;
+    var off=(di-DATA.length/2)*1.7;
+    d.lines.forEach(function(L,li){
+      var p="";
+      L.steps.forEach(function(s,i){p+=(i?"H"+X(i)+"V":"M"+X(i)+" ")+(Y(s.l)+off)});
+      o+='<path d="'+p+'" fill="none" stroke="'+d.c+'" stroke-width="2.2"/>';
+      var k=L.steps.length-1;
+      if(L.next&&L.next.length){
+        var q="M"+X(k)+" "+(Y(L.steps[k].l)+off);
+        L.next.forEach(function(s,j){q+="H"+X(k+1+j)+"V"+(Y(s.l)+off)});
+        o+='<path d="'+q+'" fill="none" stroke="'+d.c+'" stroke-width="2.2" stroke-dasharray="5 4"/>';
+      }
+      L.steps.concat(L.next||[]).forEach(function(s,i){
+        var f=i>=L.steps.length, x=X(i), y=Y(s.l)+off;
+        var label=(d.n+" · "+(s.d?s.d+" · ":"")+s.t+(f?" (next)":"")).replace(/"/g,"&quot;");
+        o+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(f?"var(--card)":d.c)+'" stroke="'+d.c+'" stroke-width="2.2" data-t="'+label+'" data-di="'+di+'" data-li="'+li+'" style="cursor:pointer"/>';
+        if(s.k==="limit") o+='<rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" fill="none" stroke="'+d.c+'" stroke-width="2"/>';
+      });
+    });
+  });
+  document.getElementById("plot").innerHTML=o+"</svg>";
+}
+
+var items=document.getElementById("items");
+DATA.forEach(function(d,i){
+  var b=document.createElement("button");
+  b.className="it";
+  b.style.setProperty("--c",d.c);
+  b.setAttribute("aria-pressed","true");
+  b.innerHTML='<span class="sw"></span><span class="nm"></span><span class="st"></span>';
+  b.querySelector(".nm").textContent=d.n;
+  b.querySelector(".st").textContent=bodyStatus(d);
+  b.onclick=function(){
+    on[i]=!on[i];
+    b.setAttribute("aria-pressed",on[i]);
+    draw();
+  };
+  b.onmouseenter=function(){showDetail(i,0)};
+  items.appendChild(b);
+});
+
+function setAll(v){
+  DATA.forEach(function(_,i){on[i]=v});
+  [].forEach.call(items.children,function(b){b.setAttribute("aria-pressed",v)});
+  draw();
+}
+document.getElementById("all").onclick=function(){statusFilter=null;setAll(true);syncFilters()};
+document.getElementById("none").onclick=function(){setAll(false)};
+["should","can","open","limit"].forEach(function(f){
+  document.getElementById("f-"+f).onclick=function(){
+    statusFilter=(statusFilter===f)?null:f;
+    DATA.forEach(function(_,i){on[i]=!statusFilter||bodyStatus(DATA[i])===statusFilter});
+    [].forEach.call(items.children,function(b,i){b.setAttribute("aria-pressed",on[i])});
+    draw();syncFilters();
+  };
+});
+function syncFilters(){
+  ["should","can","open","limit"].forEach(function(f){
+    document.getElementById("f-"+f).classList.toggle("active-filter",statusFilter===f);
+  });
+}
+
+function showDetail(di,li){
+  var d=DATA[di], L=d.lines[li]||d.lines[0];
+  var box=document.getElementById("detail");
+  document.getElementById("d-title").textContent=d.n+" — "+L.t;
+  document.getElementById("d-ref").innerHTML='<span class="badge '+(L.st||"open")+'">'+(L.st||"open")+'</span> '+d.sec+(L.r?" · "+L.r:"");
+  document.getElementById("d-note").textContent=L.note||"";
+  var nx=(L.next||[]).map(function(s){return s.t}).join("; ");
+  document.getElementById("d-next").textContent=nx?("Next: "+nx):"No further rung listed.";
+  box.classList.add("open");
+}
+
+document.getElementById("plot").addEventListener("pointermove",function(e){
+  var t=e.target.getAttribute&&e.target.getAttribute("data-t");
+  if(t){
+    tip.textContent=t;
+    tip.style.display="block";
+    tip.style.left=Math.min(e.clientX+12,innerWidth-290)+"px";
+    tip.style.top=(e.clientY+12)+"px";
+  } else tip.style.display="none";
+});
+document.getElementById("plot").addEventListener("pointerleave",function(){tip.style.display="none"});
+document.getElementById("plot").addEventListener("click",function(e){
+  var di=e.target.getAttribute&&e.target.getAttribute("data-di");
+  var li=e.target.getAttribute&&e.target.getAttribute("data-li");
+  if(di!=null) showDetail(+di,+li||0);
+});
+
+draw();
+</script>
+</body>
+</html>
